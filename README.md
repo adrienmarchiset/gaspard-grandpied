@@ -1,6 +1,8 @@
 # Gaspard Grandpied
 
 Jeu de plateforme cartoon et grinçant : Gaspard, un lapin insomniaque aux pieds démesurés, pille le potager du père Labêche.
+**Jouer en ligne : https://adrienmarchiset.github.io/gaspard-grandpied/**
+
 15 niveaux de difficulté croissante, 3 ou 4 moments difficiles par niveau, un boss à chaque fin, musique 8 bits générée en direct.
 
 ![Aperçu](docs/apercu.png)
