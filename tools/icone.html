@@ -1,0 +1,5 @@
+<body style="margin:0"><canvas id=a width=512 height=512></canvas><script src="../src/gfx.js"></script><script src="../src/heros.js"></script><script>
+begin(a.getContext('2d'));const g=c.createRadialGradient(256,230,20,256,256,370);g.addColorStop(0,'#ffe07a');g.addColorStop(1,'#ff7a3a');c.fillStyle=g;c.fillRect(0,0,512,512);
+c.globalAlpha=.25;c.fillStyle='#fff6c0';for(let i=0;i<14;i++){const r=i*TAU/14;c.beginPath();c.moveTo(256,270);c.lineTo(256+cos(r)*500,270+sin(r)*500);c.lineTo(256+cos(r+.22)*500,270+sin(r+.22)*500);c.fill()}c.globalAlpha=1;
+T(236,335,-.05,3.05,()=>{L('M-24,54 Q4,66 34,52',18,SCARF);rHead(.9,'fly',()=>{ear(-22,-34,-.5,82,-12,1.15);ear(14,-40,.42,84,16,1.15)})});
+T(428,500,.22,1.12,()=>CAROTTE.normale(.4));</script>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Gaspard Grandpied</title>
+<meta name="claude:search" content="Jeu de plateforme cartoon et grinçant en français : Gaspard, un lapin violet rapiécé, ramasse des carottes aux dents humaines, vole avec ses oreilles et tire des crottes sur ses ennemis. 15 niveaux, un boss par niveau, musique 8 bits. Se joue au doigt ou au clavier, comme un jeu de plateforme rétro.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<style>/*POLICES*/
+*{box-sizing:border-box;margin:0;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{background:#25103b;color:#fff6e0;font:800 16px/1.4 Nunito,system-ui,sans-serif;-webkit-user-select:none;user-select:none;touch-action:none}
+[hidden]{display:none!important}
+#jeu{position:fixed;top:0;left:50%;transform:translateX(-50%);display:block}
+.ecran{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:max(12px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));text-align:center}
+h1,h2{font-family:Creepster,"Arial Black",sans-serif;font-weight:400;line-height:1;color:#ffd21f;-webkit-text-stroke:.14em #25103b;paint-order:stroke fill}
+h1{font-size:clamp(44px,min(12vw,17vh),104px)}h2{font-size:clamp(32px,min(8vw,11vh),64px)}
+button{font:400 clamp(20px,5.4vh,28px)/1 Creepster,"Arial Black",sans-serif;color:#25103b;background:#ffd21f;border:4px solid #25103b;border-radius:16px;min-height:48px;padding:8px 22px;cursor:pointer;touch-action:manipulation;box-shadow:0 5px 0 #25103b}
+button:active{transform:translateY(4px);box-shadow:0 1px 0 #25103b}button:focus-visible{outline:4px solid #8ce8ff;outline-offset:2px}
+button.b{background:#b98cff}button.c{background:#fff6e0;font-size:18px;min-height:44px;padding:6px 14px}
+.r{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+#titre{justify-content:space-between}
+.voile{background:#25103bd9}
+#carte canvas{width:min(58vw,40vh);aspect-ratio:1.2}
+#niveaux{justify-content:flex-start;touch-action:pan-y}
+#liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:12px;width:100%;max-width:1000px;grid-auto-rows:max-content;overflow-y:auto;padding:4px 4px 12px;flex:1;touch-action:pan-y}
+#liste button{padding:6px;display:flex;flex-direction:column;align-items:center;gap:2px;background:#8a5ae0;color:#fff6e0;touch-action:pan-y}
+#liste button:disabled{background:#4a3468;color:#b9a8d0;cursor:default}#liste button:disabled canvas{filter:brightness(0) opacity(.45)}
+#liste canvas{width:100%;max-width:150px}#liste b{font:800 14px/1.2 Nunito,sans-serif}
+.et{display:flex;gap:4px;justify-content:center}.et i{width:18px;height:18px;background:#25103b;clip-path:polygon(50% 0,62% 35%,100% 36%,70% 58%,81% 95%,50% 73%,19% 95%,30% 58%,0 36%,38% 35%)}.et i.on{background:#ffd21f}
+#v-et i{width:58px;height:58px}#v-txt{list-style:none;padding:0;color:#c9b8e0}#v-txt .ok{color:#a8f08a}
+#enjeu{padding:0;touch-action:none}
+#b-pause{position:absolute;top:max(8px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));width:48px;height:48px;padding:0;background:#fff6e0;font-size:0}
+#b-pause::before{content:"";display:block;width:16px;height:18px;margin:auto;border:solid #25103b;border-width:0 5px}
+.t{position:absolute;display:none;align-items:center;justify-content:center;flex-direction:column;border-radius:50%;padding:0;opacity:.66;box-shadow:none;touch-action:none;color:#fff6e0;font-size:16px;-webkit-text-stroke:.2em #25103b;paint-order:stroke fill;--u:min(19vh,11.5vw,92px);width:var(--u);height:var(--u);background:#8a5ae0}
+.tactile .t{display:flex}.t.on{opacity:1;transform:scale(1.1);background:#ffd21f}
+.t canvas{width:68%;margin-bottom:-8px;pointer-events:none}.t svg{width:52%;pointer-events:none}
+.t span{pointer-events:none}
+.t[data-k=g]{left:max(16px,env(safe-area-inset-left));bottom:20px;--u:min(22vh,13vw,104px)}
+.t[data-k=d]{left:calc(max(16px,env(safe-area-inset-left)) + var(--u) + 14px);bottom:20px;--u:min(22vh,13vw,104px)}
+.t[data-k=vol]{right:max(16px,env(safe-area-inset-right));bottom:calc(var(--u) * .85 + 16px);--u:min(24vh,14vw,112px);background:#2f8fe0}
+.t[data-k=saut]{right:calc(max(16px,env(safe-area-inset-right)) + min(24vh,14vw,112px) + 4px);bottom:14px;--u:min(23vh,13vw,106px);background:#e0406a}
+.t[data-k=tir]{right:max(20px,env(safe-area-inset-right));bottom:10px;--u:min(19vh,11vw,90px);background:#6fae3a}
+.portrait .t{--u:21vw!important;opacity:1}.portrait .t[data-k=g]{left:4vw;bottom:13vh}.portrait .t[data-k=d]{left:28vw;bottom:13vh}.portrait .t[data-k=vol]{right:4vw;bottom:calc(8vh + 24vw)}.portrait .t[data-k=saut]{right:27vw;bottom:10vh}.portrait .t[data-k=tir]{right:4vw;bottom:8vh}
+#aide{position:absolute;top:calc(var(--ch) * .25);left:50%;transform:translateX(-50%);background:#25103bcc;border-radius:14px;padding:10px 16px;font-size:15px;pointer-events:none;max-width:min(92vw,560px);width:max-content}
+.portrait #aide{top:calc(var(--ch) + 8px)}
+#tourne{display:none}.portrait #tourne{display:block}
+.tactile .clavier{display:none}body:not(.tactile) .doigt{display:none}
+@media(max-height:380px){.ecran{gap:7px}button{min-height:44px}#v-et i{width:40px;height:40px}}
+</style></head><body>
+<canvas id="jeu"></canvas>
+<main id="titre" class="ecran"><h1>Gaspard Grandpied</h1><div class="r"><button id="jouer" class="principal">Jouer</button><button id="choix" class="b">Niveaux</button><button id="s-m" class="c"></button><button id="s-s" class="c"></button></div></main>
+<section id="niveaux" class="ecran voile" hidden><h2>Les 15 niveaux</h2><div id="liste"></div><div class="r"><button class="retour b">Retour</button><button id="tout" class="c">Tout débloquer</button></div></section>
+<section id="carte" class="ecran voile" hidden><p id="c-num"></p><h2 id="c-nom"></h2><canvas id="c-boss" width="480" height="400"></canvas><p id="c-info"></p></section>
+<section id="enjeu" class="ecran" hidden>
+<button id="b-pause" aria-label="Pause">Pause</button>
+<div class="t" data-k="g"><svg viewBox="0 0 40 40"><path d="M28 5 10 20l18 15z" fill="#fff6e0" stroke="#25103b" stroke-width="4" stroke-linejoin="round"/></svg></div>
+<div class="t" data-k="d"><svg viewBox="0 0 40 40"><path d="M12 5l18 15-18 15z" fill="#fff6e0" stroke="#25103b" stroke-width="4" stroke-linejoin="round"/></svg></div>
+<div class="t" data-k="saut"><canvas width="140" height="140"></canvas><span>Saut</span></div>
+<div class="t" data-k="vol"><canvas width="140" height="140"></canvas><span>Vol</span></div>
+<div class="t" data-k="tir"><canvas width="140" height="140"></canvas><span>Crottes</span></div>
+<div id="aide" hidden><p>Ramasse les carottes pour remplir la jauge et ouvrir le terrier du boss. Ne cours pas plus de 8 secondes sans t'arrêter.</p><p class="clavier">Flèches : courir · Espace : sauter · Maj ou F : voler · C ou Entrée : crottes · Échap : pause</p><p id="tourne">Tourne ton téléphone pour voir plus grand.</p></div>
+</section>
+<section id="pause" class="ecran voile" hidden><h2>Pause</h2><div class="r"><button id="reprendre" class="principal">Reprendre</button><button id="recommencer" class="b">Recommencer</button><button id="p-menu" class="b">Niveaux</button></div><div class="r"><button id="s-m2" class="c"></button><button id="s-s2" class="c"></button></div></section>
+<section id="victoire" class="ecran voile" hidden><h2 id="v-titre"></h2><div id="v-et" class="et"></div><ul id="v-txt"></ul><p id="v-fin" hidden>Le père Labêche n'a plus de tondeuse, Gaspard a repris son sommeil en retard. Les carottes, elles, sourient toujours.</p><div class="r"><button id="v-suite" class="principal">Niveau suivant</button><button id="v-encore" class="b">Rejouer</button><button id="v-menu" class="b">Niveaux</button></div></section>
+<script>
+{
+/*CODE*/
+}
+</script></body></html>
